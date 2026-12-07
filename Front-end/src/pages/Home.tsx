@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 
 function Home() {
   return (
-    <main>
+    <main className="bg-[#FAF9F6]">
       {/* Hero Section */}
       <section
         id="home"

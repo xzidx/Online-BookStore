@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useSearchParams } from "react-router-dom"
 
 import { books } from "../data/books"
 
@@ -9,7 +10,12 @@ import Newsletter from "../components/Newsletter"
 
 function Books() {
   const [search, setSearch] = useState("")
-  const [category, setCategory] = useState("All")
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const [category, setCategory] = useState(
+    searchParams.get("category") || "All"
+  )
+
   const [sort, setSort] = useState("default")
 
   const [wishlist, setWishlist] = useState([])
@@ -19,6 +25,12 @@ function Books() {
   const [currentPage, setCurrentPage] = useState(1)
 
   const booksPerPage = 8
+
+  // Update category when URL changes
+  useEffect(() => {
+    setCategory(searchParams.get("category") || "All")
+    setCurrentPage(1)
+  }, [searchParams])
 
   // Search and filter books
   let filteredBooks = books.filter((book) => {
@@ -71,8 +83,27 @@ function Books() {
     alert(`${book.title} added to cart!`)
   }
 
+  // Change category
+  function handleCategoryChange(value) {
+    setCategory(value)
+
+    setSearchParams(
+      value === "All" ? {} : { category: value }
+    )
+
+    setCurrentPage(1)
+  }
+
+  // Clear filters
+  function clearFilters() {
+    setSearch("")
+    setCategory("All")
+    setSearchParams({})
+    setCurrentPage(1)
+  }
+
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white">
+    <main className="min-h-screen overflow-x-hidden bg-[#FAF9F6]">
 
       {/* Page Heading */}
       <section className="px-4 pb-10 pt-12 text-center sm:px-6 sm:pb-14 sm:pt-16">
@@ -176,10 +207,7 @@ function Books() {
               setCurrentPage(1)
             }}
             category={category}
-            setCategory={(value) => {
-              setCategory(value)
-              setCurrentPage(1)
-            }}
+            setCategory={handleCategoryChange}
             sort={sort}
             setSort={(value) => {
               setSort(value)
@@ -197,11 +225,7 @@ function Books() {
 
           {(search || category !== "All") && (
             <button
-              onClick={() => {
-                setSearch("")
-                setCategory("All")
-                setCurrentPage(1)
-              }}
+              onClick={clearFilters}
               className="text-sm text-gray-600 underline transition hover:text-black"
             >
               Clear filters

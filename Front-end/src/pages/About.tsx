@@ -1,7 +1,7 @@
 
 function About() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-[#FAF9F6]">
 
       {/* About Hero */}
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
